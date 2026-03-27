@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Soru Maratonu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Ön-Intro (Siyah Ekran Mesajları) -->
+        <div id="pre-intro">
+            <!-- Altına padding ekleyerek tüm içeriği yukarı itiyoruz -->
+            <div class="center-content" style="padding-bottom: 292px;">
+                <div id="pre-intro-face" class="face-container" style="opacity: 0; margin-bottom: 25px;">
+                    <div class="eyes-wrapper">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                </div>
+                
+                <!-- Bu yazı artık ekranın merkezine çok daha yakın ve sabit -->
+                <h1 id="pre-intro-text"></h1>
+            </div>
+        </div>
+
+        <!-- Giriş Ekranı (Sadece İlk Açılışta) -->
+        <div id="intro-screen" class="center-content hidden">
+            <div class="face-container">
+                <div class="eyes-wrapper">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+            </div>
+            <h1 id="intro-title">Merhaba Eda Hanım</h1>
+            <p id="intro-text">
+                Gökdenizin bırakmış olduğu mesajı sizlere iletmek için görev aldım.<br>
+                Ancak LAAANET OLASI hackerler yüzünden mesaja erişmek için bazı engelleri aşmanız gerekiyor. 😔<br>
+                <br><br>
+                Başarılar...
+            </p>
+            <button id="start-intro-btn" class="btn">Oyuna Başla</button>
+        </div>
+
+        <!-- Geri Sayım Overlay -->
+        <div id="countdown-overlay" class="center-content hidden">
+            <div id="countdown-number">3</div>
+        </div>
+
+        <!-- Oyun Alanı -->
+        <div id="game-container" class="center-content hidden">
+            <div class="face-container">
+                <div class="eyes-wrapper">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+            </div>
+
+            <div id="timer-container">
+                <div id="timer-bar"></div>
+                <span id="timer-text">30</span>
+            </div>
+
+            <div id="question-card">
+                <h1 id="question-text">Yükleniyor...</h1>
+                <div id="options">
+                    <button class="btn opt-btn" data-index="0"></button>
+                    <button class="btn opt-btn" data-index="1"></button>
+                    <button class="btn opt-btn" data-index="2"></button>
+                    <button class="btn opt-btn" data-index="3"></button>
+                </div>
+            </div>
+
+            <div id="game-footer">
+                <div id="lives-container">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+                <div id="score-tracker">Soru: <span id="current-q">1</span>/30</div>
+            </div>
+        </div>
+
+        <!-- Tebrik / Kaybetme Overlay -->
+        <div id="overlay" class="center-content hidden">
+            <div id="pin-digit-display" class="hidden"></div>
+            <h1 id="overlay-title">Aferin!</h1>
+            <p id="overlay-msg"></p>
+            <button id="retry-btn" class="btn hidden">Tekrar Dene</button>
+            <button id="continue-btn" class="btn hidden">Devam Et</button>
+        </div>
+
+        <!-- PIN Ekrani -->
+        <div id="pin-screen" class="center-content hidden">
+            <div class="face-container">
+                <div class="eyes-wrapper">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+            </div>
+            <h2>Sistem Erişimi Sağlandı</h2>
+            <p>Mesajı okumak için şifreyi giriniz:</p>
+            <div id="pin-display">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+            </div>
+            <div id="keypad">
+                <!-- JS ile dolacak -->
+            </div>
+        </div>
+
+        <!-- PIN Sonrası Onay Ekrani -->
+        <div id="unlock-screen" class="center-content hidden">
+            <div class="face-container">
+                <div class="eyes-wrapper">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+            </div>
+            <h2>Tebrikler!</h2>
+            <p>Artık mesajı görmek için tek yapman gereken butona tıklamak.</p>
+            <button id="final-reveal-btn" class="btn">Mesajı Gör</button>
+        </div>
+
+        <!-- Final Ekranı -->
+        <div id="final-screen" class="center-content hidden">
+            <div class="face-container happy">
+                <div class="eyes-wrapper">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+                <div class="mouth-area">
+                    <div class="blushes">
+                        <div class="blush left"></div>
+                        <div class="blush right"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+            </div>
+            <div id="final-msg-container">
+                <p id="final-msg">
+                    Seni seviyorum! ❤️
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
